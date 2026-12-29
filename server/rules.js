@@ -1,20 +1,22 @@
 // Règles métier : des fonctions simples, sans HTTP.
-const activeLoans = (loans, bookId) =>
-  loans.filter((l) => l.bookId === bookId && !l.returnDate).length;
+const empruntsActifs = (loans, livreId) =>
+  loans.filter((e) => e.livreId === livreId && !e.dateRetour).length;
 
-const withAvailability = (book, loans) =>
-  ({ ...book, available: book.totalCopies - activeLoans(loans, book.id) });
+const avecDisponibilite = (livre, loans) => {
+  const loansActifs = empruntsActifs(loans, livre.id);
+  return { ...livre, loansActifs, exemplairesDisponibles: livre.exemplairesTotal - loansActifs };
+};
 
-const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const estTexte = (valeur) => typeof valeur === 'string' && valeur.trim() !== '';
 
 // Renvoie un message d'erreur, ou null si le livre est valide
-function validateBook(b) {
-  if (!isText(b.title)) return 'Le titre est obligatoire';
-  if (!isText(b.author)) return "L'auteur est obligatoire";
-  if (!isText(b.category)) return 'La catégorie est obligatoire';
-  if (!Number.isInteger(b.totalCopies) || b.totalCopies < 1)
+function validerLivre(l) {
+  if (!estTexte(l.titre)) return 'Le titre est obligatoire';
+  if (!estTexte(l.auteur)) return "L'auteur est obligatoire";
+  if (!estTexte(l.categorie)) return 'La catégorie est obligatoire';
+  if (!Number.isInteger(l.exemplairesTotal) || l.exemplairesTotal < 1)
     return 'Le nombre total doit être un entier positif';
   return null;
 }
 
-module.exports = { activeLoans, withAvailability, isText, validateBook };
+module.exports = { empruntsActifs, avecDisponibilite, estTexte, validerLivre };

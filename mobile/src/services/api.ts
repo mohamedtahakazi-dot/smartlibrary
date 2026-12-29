@@ -1,6 +1,6 @@
 import { Emprunt , Livre , NouveauLivre } from "../types/types";
 
-const API_URL = "http://10.232.113.91:3000";
+const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000";
 
 async function lireReponse(reponse : Response) {
   const data = await reponse.json();
