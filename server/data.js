@@ -1,30 +1,23 @@
-// Données fictives, gardées en mémoire : elles reviennent à zéro au redémarrage.
-const book = (id, title, author, category, totalCopies) =>
-  ({ id, title, author, category, totalCopies });
+let books = [
+  { id : 1 , titre : "Python" , auteur : "A. Karim" , categorie : "Informatique" , exemplairesTotal : 3 } ,
+  { id : 2 , titre : "réseaux" , auteur : "Andrew Tanenbaum" , categorie : "Informatique" , exemplairesTotal : 2 } ,
+  { id : 3 , titre : "Algèbre" , auteur : "S. Benali" , categorie : "Mathématiques" , exemplairesTotal : 4 } ,
+  { id : 4 , titre : "Machine Learning" , auteur : "Robert C. Martin" , categorie : "Informatique" , exemplairesTotal : 3 } ,
+  { id : 5 , titre : "Enlish" , auteur : "Antoine de Saint-Exupéry" , categorie : "Littérature" , exemplairesTotal : 2 } ,
+  { id : 6 , titre : "Bases de données" , auteur : "M. El Amrani" , categorie : "Informatique" , exemplairesTotal : 3 } ,
+  { id : 7 , titre : "Analyse" , auteur : "H. Alaoui" , categorie : "Mathématiques" , exemplairesTotal : 2 } ,
+  { id : 8 , titre : "French" , auteur : "R. Bennani" , categorie : "Histoire" , exemplairesTotal : 1 } ];
 
-const books = [
-  book('1', 'Python pratique', 'A. Karim', 'Informatique', 3),
-  book('2', 'Réseaux', 'S. Amrani', 'Informatique', 1),
-  book('3', 'Algèbre linéaire', 'M. Idrissi', 'Mathématiques', 2),
-  book('4', 'Bases de données', 'L. Bennani', 'Informatique', 4),
-  book('5', 'Probabilités', 'H. Alaoui', 'Mathématiques', 2),
-  book('6', 'Génie logiciel', 'N. Tazi', 'Informatique', 3),
-  book('7', 'Anglais technique', 'R. Fassi', 'Langues', 5),
-  book('8', 'Mécanique', 'Y. Chraibi', 'Physique', 2),
-];
-
-// returnDate = null : l'emprunt est encore actif
-const loan = (id, bookId, borrower, loanDate, returnDate = null) => ({
-  id, bookId, bookTitle: books.find((b) => b.id === bookId).title,
-  borrower, loanDate, returnDate,
-});
-
-const loans = [
-  loan('1', '1', 'Étudiant A', '2026-12-05'),
-  loan('2', '1', 'Étudiant B', '2026-12-08'),
-  loan('3', '2', 'Étudiant C', '2026-12-06'),
-  loan('4', '3', 'Étudiant D', '2026-11-10', '2026-11-20'),
-  loan('5', '7', 'Étudiant E', '2026-11-15', '2026-11-29'),
-];
+let loans = [
+  { id : 1 , livreId : 1 , titreLivre : "Python" , etudiant : "Sara El Amrani" , dateEmprunt : "2026-12-05" , dateRetour : null } ,
+  { id : 2 , livreId : 1 , titreLivre : "Python" , etudiant : "Yassine Alaoui" , dateEmprunt : "2026-12-06" , dateRetour : null } ,
+  { id : 3 , livreId : 2 , titreLivre : "réseaux" , etudiant : "Omar Haddad" , dateEmprunt : "2026-12-06" , dateRetour : null } ,
+  { id : 4 , livreId : 2 , titreLivre : "réseaux" , etudiant : "Lina Amrani" , dateEmprunt : "2026-12-07" , dateRetour : null } ,
+  { id : 5 , livreId : 3 , titreLivre : "Algèbre" , etudiant : "Nadia Bennani" , dateEmprunt : "2026-12-08" , dateRetour : null } ,
+  { id : 6 , livreId : 3 , titreLivre : "Algèbre" , etudiant : "Adam El Fassi" , dateEmprunt : "2026-12-09" , dateRetour : null } ,
+  { id : 7 , livreId : 6 , titreLivre : "Bases de données" , etudiant : "Karim Nasser" , dateEmprunt : "2026-12-10" , dateRetour : null } ,
+  { id : 8 , livreId : 1 , titreLivre : "Python" , etudiant : "Meryem Bennis" , dateEmprunt : "2026-11-20" , dateRetour : "2026-12-04" } ,
+  { id : 9 , livreId : 4 , titreLivre : "Machine Learning" , etudiant : "Omar Haddad" , dateEmprunt : "2026-11-25" , dateRetour : "2026-12-10" } ,
+  { id : 10 , livreId : 5 , titreLivre : "Analyse" , etudiant : "Lina Amrani" , dateEmprunt : "2026-11-28" , dateRetour : "2026-12-12" } ];
 
 module.exports = { books, loans };
